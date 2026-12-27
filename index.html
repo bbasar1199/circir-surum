@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: blob:; style-src 'self' 'unsafe-inline'; script-src 'self' 'unsafe-inline'; connect-src 'self' https://circir-merkez.basarteknoloji.workers.dev; frame-src 'self' data: blob:; media-src 'self' blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <link rel="manifest" href="manifest.json">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="theme-color" content="#0e6d47">
+    <link rel="apple-touch-icon" href="circir-180.png">
+  <meta id="iosAd" name="apple-mobile-web-app-title" content="ÇIRÇIR">
+<title>ÇIRÇIR — İşletme Yönetim Sistemi</title>
+<link rel="icon" type="image/x-icon" href="circir.ico">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="cep.css">
+</head>
+<body>
+
+
+<div id="giris" style="display:none">
+  <div class="giris-kart">
+    
+    <h1 id="girisAd" dir="auto">ÇIRÇIR</h1>
+    <div class="firma" id="girisFirma" dir="auto">İşletme Yönetim Sistemi</div>
+    <div class="kullanicilar" id="girisKullanicilar" dir="auto"></div>
+    <input type="password" id="girisSifre" placeholder="Şifre" style="display:none" autocomplete="off">
+    <div class="giris-hata" id="girisHata"></div>
+    <button class="giris-btn" id="girisBtn">Giriş Yap</button>
+    <div class="giris-alt" id="girisSurum">SÜRÜM 26.08</div>
+  </div>
+</div>
+
+<div id="app">
+  <aside id="side">
+    <div class="marka">
+      <div class="amblem"><img src="circir.ico" alt="ÇIRÇIR"></div>
+      <div><h1 id="markaAd">ÇIRÇIR</h1><small id="lgFirma">İşletme Yönetimi</small></div>
+    </div>
+    <nav id="menu"></nav>
+    <div class="alt" id="piyasaSerit">
+      <div class="pi-satir" id="piCt2"><span class="pi-et">CT2 Pamuk</span><span class="pi-dg">—</span></div>
+      <div class="pi-satir" id="piUsd"><span class="pi-et">USD/TL</span><span class="pi-dg">—</span></div>
+      <div class="pi-satir pi-alt" id="piHava"><span class="pi-ikon">·</span><span class="pi-ad">—</span><span id="lgSurum">v26.08</span></div>
+    </div>
+  </aside>
+  <div id="main">
+    <div id="top">
+            <button id="menuAc" type="button" title="Menü" aria-label="Menü">☰</button>
+      <div class="yol"><h2 id="baslik">Panel</h2><small id="altBaslik"></small></div>
+      <div id="genelAraKapsul">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.5-4.5"/></svg>
+        <input id="genelAra" type="text" placeholder="Genel arama: cari, müşteri, fiş no…" data-sektor-ara="1" autocomplete="off">
+        <button type="button" id="aiSor" title="Akıllı Arama — soru da sorabilirsiniz" aria-label="Akıllı Arama"></button>
+        <span class="kisayol-ipucu">Ctrl+K</span>
+        <div id="genelSonuc"></div>
+      </div>
+      <button class="hap tikla hap-ikon" id="qrDugme" title="Karekod Okut — belge karekodunu kamerayla okutup kaydı açar" aria-label="Karekod Okut"></button>
+      <button class="hap tikla hap-ikon" id="sesDugme" title="Sesle Ara / Komut — mikrofona konuşun (ör. “çeki”, “ara Deneme Kişi”)" aria-label="Sesle Ara" style="display:none"></button>
+      <button class="hap tikla hap-ikon" id="uzakDugme" title="Uzaktan Bağlantı — destek programını başlatır" aria-label="Uzaktan Bağlantı"></button>
+      <button class="hap tikla hap-ikon" id="yardimDugme" title="Yardım — kullanım rehberi ve örnekler" aria-label="Yardım"></button>
+            <button class="hap tikla hap-ikon" id="ustDaha" type="button" title="Diğer: tema, yedek, sezon, dil, kullanıcı" aria-label="Diğer"><svg viewBox="0 0 24 24" fill="currentColor" stroke="none"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg></button>
+      <button class="hap tikla" id="temaDugme" title="Aydınlık / koyu tema"></button>
+      <span class="hap tikla" id="yedekRozet" title="Yedekleme durumu — tıklayın" style="display:none"></span>
+      <span class="hap tikla" id="sunucuRozet" title="Sunucu / bağlantı durumu" style="display:none"></span>
+      <span class="hap tikla" id="sezonEtiket" title="Sezon değiştir"></span>
+            <span class="hap tikla" id="dilHap" title="Dil / Language">TR</span>
+      <span class="hap gri tikla" id="kullaniciHap" title="Kullanıcı değiştir"></span>
+    </div>
+    <div id="icerik"><div class="iskelet" aria-busy="true"><div class="isk-arac"><i></i><i></i><i></i></div><div class="isk-satir"><i></i><i></i><i></i><i></i></div><div class="isk-satir"><i></i><i></i><i></i><i></i></div><div class="isk-satir"><i></i><i></i><i></i><i></i></div><div class="isk-satir"><i></i><i></i><i></i><i></i></div><div class="isk-satir"><i></i><i></i><i></i><i></i></div><div class="isk-satir"><i></i><i></i><i></i><i></i></div></div></div>
+  </div>
+</div>
+
+<div id="perde"><div id="pencere">
+  <div class="baslik"><h3 id="pBaslik"></h3><button class="btn hayalet kucuk" onclick="(window.kapatSor||kapat)()" title="Kapat (ESC)">✕</button></div>
+  <div class="govde" id="pGovde"></div>
+  <div class="dip" id="pDip"></div>
+</div></div>
+<div id="yazdirAlan"></div>
+<div id="uyari"></div>
+
+<script src="cep-bas.js"></script>
+<script src="sektor.js"></script>
+<script src="barkod.js"></script>
+<script src="cekirdek.js"></script>
+<script src="dil.js"></script>
+<script src="renkanaliz.js"></script>
+<script src="islemler.js"></script>
+<script src="moduller.js"></script>
+<script src="pazar.js"></script>
+<script src="kodlar.js"></script>
+<script src="rapor.js"></script>
+<script src="muhasebe.js"></script>
+<script src="muhasebe-bordro.js"></script>
+<script src="muhasebe-otomatik.js"></script>
+<script src="muhasebe-beyan.js"></script>
+<script src="matbu.js"></script>
+<script src="ebelge.js"></script>
+<script src="aktarim.js"></script>
+<script src="ek-eskicek.js"></script>
+<script src="rehber.js"></script>
+<script src="yardim.js"></script>
+<script src="akilli-arama.js"></script>
+<script src="ek-moduller.js"></script>
+<script src="ek-finans.js"></script>
+<script src="tedarikci.js"></script>
+<script src="ek-nem.js"></script>
+<script src="ek-balya-tartim.js"></script>
+<script src="ek-cihaz.js"></script>
+<script src="ek-silo.js"></script>
+<script src="ek-eskiden.js"></script>
+<script src="ek-eski-takip.js"></script>
+<script src="ek-lot.js"></script>
+<script src="ek-gun-bazli.js"></script>
+<script src="ek-fireli.js"></script>
+<script src="ek-mutabakat.js"></script>
+<script src="ek-butce.js"></script>
+<script src="ek-masraf.js"></script>
+<script src="ek-onay.js"></script>
+<script src="ek-belge-ek.js"></script>
+<script src="ek-ortak.js"></script>
+<script src="ek-musavir.js"></script>
+<script src="ek-banka.js"></script>
+<script src="ek-kamera.js"></script>
+<script src="ek-akilli.js"></script>
+<script src="ek-bilge.js"></script>
+<script src="ek-pratik.js"></script>
+<script src="ek-telefon.js"></script>
+<script src="cep-son.js"></script>
+<script>CEP.hazir();</script>
+</body>
+</html>
